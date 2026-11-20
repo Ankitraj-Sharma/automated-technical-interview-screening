@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTech-Eval | AI Technical Interview Screener</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>AutoTech-Eval</h1>
+          <span class="badge-sub">ML-Trained Interview Screening Engine</span>
+        </div>
+      </div>
+
+      <div class="user-portal-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Candidate Interview Portal
+      </div>
+
+      <div class="header-controls">
+        <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-content">
+
+    <section id="tab-interview" class="tab-pane active">
+
+      <!-- Step 1: Role Selection & Setup -->
+      <div id="setup-view" class="view-card">
+        <div class="view-header">
+          <h2>Select Your Target Job Role</h2>
+          <p>The AI model adapts its technical question difficulty, domain ontology, and evaluation rubrics based on your chosen engineering specialization.</p>
+        </div>
+
+        <div class="setup-form">
+          <div class="form-row">
+            <div class="form-group flex-2">
+              <label for="candidate-name">Candidate Full Name</label>
+              <input type="text" id="candidate-name" placeholder="e.g. Alex Johnson" value="Candidate">
+            </div>
+            <div class="form-group flex-1">
+              <label for="question-count">Session Length</label>
+              <select id="question-count">
+                <option value="5">5 Questions (Quick Assessment)</option>
+                <option value="10" selected>10 Questions (Standard Interview)</option>
+                <option value="15">15 Questions (Technical Round)</option>
+                <option value="20">20 Questions (Comprehensive Round)</option>
+                <option value="30">30 Questions (In-Depth Technical Marathon)</option>
+                <option value="40">40 Questions (Deep Domain Mastery)</option>
+                <option value="50">50 Questions (Full Mock Assessment)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="section-label">Select Job Role / Specialization</label>
+          <div id="roles-grid" class="roles-grid">
+            <div class="loading-spinner">Loading job role ontology...</div>
+          </div>
+
+          <div class="action-footer">
+            <button id="start-interview-btn" class="btn-primary" disabled>
+              Launch Technical Interview
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Interactive Interview Chamber -->
+      <div id="interview-view" class="view-card hidden">
+        <div class="interview-header">
+          <div class="role-badge" id="active-role-badge">Role: Software Engineer</div>
+          <div class="progress-container">
+            <span id="question-progress-text">Question 1 of 10</span>
+            <div class="progress-bar-bg">
+              <div id="progress-bar-fill" class="progress-bar-fill" style="width: 10%;"></div>
+            </div>
+          </div>
+          <div class="timer-badge" id="timer-display">00:00</div>
+        </div>
+
+        <!-- AI Interviewer Box -->
+        <div class="ai-question-card">
+          <div class="ai-avatar-row">
+            <div class="ai-avatar">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4z"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M10 17h4"/></svg>
+            </div>
+            <div class="ai-meta">
+              <h3>AI Technical Interviewer</h3>
+              <span class="live-status"><span class="pulse-dot"></span> Question Ready</span>
+            </div>
+            <button id="speak-question-btn" class="btn-secondary btn-sm" title="Read Question Aloud">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              Listen
+            </button>
+          </div>
+
+          <div class="question-text-box">
+            <p id="current-question-text" class="question-prompt">Loading question...</p>
+          </div>
+        </div>
+
+        <!-- Candidate Response Input -->
+        <div class="candidate-response-box">
+          <div class="response-header">
+            <label for="candidate-answer-input">Your Technical Response</label>
+            <div class="input-tools">
+              <button id="mic-btn" class="btn-secondary btn-sm" title="Voice Dictation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                <span id="mic-text">Speak</span>
+              </button>
+              <span id="word-count-badge" class="word-counter">0 words</span>
+            </div>
+          </div>
+
+          <textarea id="candidate-answer-input" rows="6" placeholder="Provide a detailed technical answer explaining the core concepts, trade-offs, architecture, and practical implementation details..."></textarea>
+
+          <div class="response-actions">
+            <button id="submit-answer-btn" class="btn-primary">
+              Submit Answer for AI Evaluation
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: Real-Time Evaluation Result -->
+        <div id="eval-result-card" class="eval-result-card hidden">
+          <div class="eval-header">
+            <div class="score-circle-container">
+              <div class="score-circle" id="score-circle">
+                <span id="eval-score-num">0</span>
+                <span class="score-sub">/ 100</span>
+              </div>
+            </div>
+            <div class="eval-summary">
+              <div class="eval-status-badge" id="eval-status-badge">PASS</div>
+              <h4 id="eval-feedback-title">Evaluation Summary</h4>
+              <p id="eval-feedback-text">Feedback details...</p>
+            </div>
+          </div>
+
+          <!-- Dimension Meters -->
+          <div class="dimension-meters">
+            <div class="meter-item">
+              <div class="meter-label">
+                <span>Semantic Similarity</span>
+                <span id="semantic-score-val">0%</span>
+              </div>
+              <div class="meter-bar"><div id="semantic-bar-fill" class="meter-fill"></div></div>
+            </div>
+            <div class="meter-item">
+              <div class="meter-label">
+                <span>Technical Concept Recall</span>
+                <span id="keyword-score-val">0%</span>
+              </div>
+              <div class="meter-bar"><div id="keyword-bar-fill" class="meter-fill"></div></div>
+            </div>
+            <div class="meter-item">
+              <div class="meter-label">
+                <span>Depth & Completeness</span>
+                <span id="depth-score-val">0%</span>
+              </div>
+              <div class="meter-bar"><div id="depth-bar-fill" class="meter-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- Concepts Hit vs Missed -->
+          <div class="concepts-grid">
+            <div class="concept-col">
+              <h5>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                Key Concepts Identified in Your Response
+              </h5>
+              <div id="hit-keywords-list" class="badge-list"></div>
+            </div>
+            <div class="concept-col">
+              <h5>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="3"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                Missing Critical Technical Terms
+              </h5>
+              <div id="missed-keywords-list" class="badge-list"></div>
+            </div>
+          </div>
+
+          <!-- Reference Answer Accordion -->
+          <details class="ref-accordion">
+            <summary>View AI Model Gold-Standard Reference Answer</summary>
+            <div class="ref-answer-content" id="ref-answer-text">
+              Reference answer content...
+            </div>
+          </details>
+
+          <div class="eval-footer">
+            <button id="next-question-btn" class="btn-primary">
+              Next Question
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Step 4: Final Scorecard View -->
+      <div id="scorecard-view" class="view-card hidden">
+        <div class="scorecard-header text-center">
+          <div class="trophy-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2"><path d="M6 9H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M18 9h2a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-4"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1 .45-1 1v1c0 .55.45 1 1 1h10c.55 0 1-.45 1-1v-1c0-.55-.45-1-1-1h-2c-.55 0-1-.45-1-1v-2.34"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          </div>
+          <h2>Technical Interview Assessment Report</h2>
+          <p id="candidate-summary-meta">Candidate: Alex Johnson | Role: Software Engineer</p>
+          <div class="final-score-badge" id="final-composite-grade">86.4 / 100</div>
+          <p id="final-hiring-recommendation" class="hiring-tag">STRONG HIRE RECOMMENDATION</p>
+        </div>
+
+        <div class="summary-breakdown">
+          <h3>Question-by-Question Breakdown</h3>
+          <div id="questions-summary-table" class="summary-table"></div>
+        </div>
+
+        <div class="scorecard-actions">
+          <button id="print-scorecard-btn" class="btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            Print / Save Report
+          </button>
+          <button id="restart-interview-btn" class="btn-primary">
+            Start Another Interview Session
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
