@@ -263,12 +263,21 @@ def retrain_model():
         "total_samples": artifacts["metrics"]["total_size"]
     }
 
-# Mount static files and root page
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-
 @app.get("/")
 def serve_index():
-    return FileResponse(os.path.join(STATIC_DIR, "index.html"))
+    return FileResponse(os.path.join(BASE_DIR, "index.html"))
+
+@app.get("/style.css")
+def serve_css():
+    return FileResponse(os.path.join(BASE_DIR, "style.css"), media_type="text/css")
+
+@app.get("/app.js")
+def serve_js():
+    return FileResponse(os.path.join(BASE_DIR, "app.js"), media_type="application/javascript")
+
+@app.get("/dataset_catalog.json")
+def serve_catalog():
+    return FileResponse(os.path.join(BASE_DIR, "dataset_catalog.json"), media_type="application/json")
 
 if __name__ == "__main__":
     import uvicorn
