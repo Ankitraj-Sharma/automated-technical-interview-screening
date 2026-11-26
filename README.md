@@ -4,7 +4,6 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 [![Python: 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python)](https://python.org)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi)](https://fastapi.tiangolo.com)
-[![IEEE Paper](https://img.shields.io/badge/Research%20Paper-IEEE%20Format-red?style=for-the-badge&logo=adobeacrobatreader)](./IEEE_paper.md)
 
 > **AutoTech-Eval** is an open-source, domain-adapted machine learning system and interactive candidate screening platform that automates technical software and AI interviews. Trained on 5,817 real-world technical interview QA pairs, it features role-adaptive question routing, dual speech-to-text / text-to-speech multimodal interaction, and a multi-dimensional semantic rubric scoring engine.
 
@@ -56,10 +55,6 @@ Trained on Hugging Face dataset [`K-areem/AI-Interview-Questions`](https://huggi
 | Dense LSA Only ($\alpha = 1.0$) | 0.742 | 0.728 | 12.18 |
 | **AutoTech-Eval Composite Rubric** | **0.841** | **0.819** | **7.88** |
 
-*Read the complete publication-ready research paper in IEEE format:*  
-- [IEEE Conference Paper (Markdown)](./IEEE_paper.md)
-- [IEEE Conference Paper (LaTeX Source)](./IEEE_paper.tex)
-
 ---
 
 ## 🛠️ Local Setup & Installation
@@ -85,11 +80,6 @@ python train_model.py
 python app.py
 ```
 Open **[http://127.0.0.1:8000](http://127.0.0.1:8000)** in your browser.
-
----
-
-## 📓 Jupyter Notebook
-Open [`automated_technical_interview_screening.ipynb`](./automated_technical_interview_screening.ipynb) in VS Code, JupyterLab, or upload to Google Colab for interactive data exploration, role classifier training, SVD vectorization, and model benchmarking.
 
 ---
 
